@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#8b3d91">
+  <meta name="description" content="Hellen Planner — estudos, finanças, mudança e planejamento de aulas em um só lugar.">
+  <title>Hellen Planner | Planeje. Execute. Conquiste.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="authGate" class="auth-gate" aria-label="Acesso ao Hellen Planner">
+    <form id="loginForm" class="auth-card">
+      <div class="auth-brand"><span class="auth-mark">H</span><div><strong>HELLEN BRITO.</strong><small>PLANNER PESSOAL</small></div></div>
+      <p class="eyebrow">SEU ESPAÇO, SEUS PLANOS</p>
+      <h1>Entrar no Hellen Planner</h1>
+      <p class="auth-description">Acesse sua conta para carregar e sincronizar seus planejamentos.</p>
+      <label for="loginEmail">E-mail</label>
+      <input id="loginEmail" type="email" autocomplete="username" required placeholder="seuemail@exemplo.com">
+      <label for="loginPassword">Senha</label>
+      <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Digite sua senha">
+      <button class="primary-btn auth-submit" id="loginButton" type="submit">Entrar</button>
+      <p id="authMessage" class="auth-message" role="status">Entre com o e-mail e a senha cadastrados no Supabase.</p>
+    </form>
+  </section>
+  <div class="app-shell auth-locked" id="plannerApp">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">H</div>
+        <div><strong>HELLEN BRITO<span>.</span></strong><small>PLANNER PESSOAL</small></div>
+      </div>
+      <div class="profile-mini">
+        <img class="avatar profile-photo" src="assets/hellen-profile.png" alt="Ilustração de perfil Hellen Brito">
+        <div><strong>Hellen Brito</strong><small>Educação · Tecnologia · Aventura</small></div>
+      </div>
+      <nav class="main-nav" aria-label="Menu principal">
+        <p class="nav-caption">VISÃO GERAL</p>
+        <button class="nav-link active" data-view="dashboard"><span>▦</span> Painel inicial</button>
+        <button class="nav-link" data-view="goals"><span>◎</span> Minhas metas</button>
+        <p class="nav-caption">CONCURSO ANPD · CARGO 04</p>
+        <button class="nav-link" data-view="contest"><span>✦</span> Meu concurso</button>
+        <button class="nav-link" data-view="study"><span>▤</span> Planejamento diário</button>
+        <button class="nav-link" data-view="syllabus"><span>☷</span> Edital e conteúdos</button>
+        <p class="nav-caption">ORGANIZAÇÃO PESSOAL</p>
+        <button class="nav-link" data-view="finance"><span>＄</span> Financeiro</button>
+        <button class="nav-link" data-view="moving"><span>⌂</span> Mudança · Quadra Parque</button>
+        <p class="nav-caption">MINHA DOCÊNCIA</p>
+        <button class="nav-link" data-view="senac"><span>▣</span> Aulas · SENAC</button>
+        <button class="nav-link" data-view="seedf"><span>▣</span> Aulas · SEEDF</button>
+        <p class="nav-caption">DADOS</p>
+        <button class="nav-link" data-view="backup"><span>⇧</span> Backup e configurações</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="quote-card"><span>✧</span><p>Pequenos passos, todos os dias, também constroem grandes conquistas.</p></div>
+        <small>HELLEN PLANNER · 2027</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button>
+        <div class="breadcrumb"><span>Meu espaço</span><b>/</b><strong id="pageHeading">Painel inicial</strong></div>
+        <div class="top-actions">
+          <span class="today-pill" id="todayLabel"></span>
+          <span class="cloud-status" id="cloudStatus">Conectando…</span>
+          <button class="icon-btn" id="quickBackup" title="Exportar backup">⇩</button>
+          <button class="logout-btn" id="logoutButton" type="button">Sair</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="welcome-row">
+          <div><p class="eyebrow">SEU ESPAÇO DE ORGANIZAÇÃO</p><h1>Olá, Hellen Brito! <span class="wave">✦</span></h1><p class="subheading">Organize suas prioridades e acompanhe o que está construindo.</p></div>
+          <div class="welcome-note"><span>✧</span><div><strong>Seu foco de 2027</strong><small>Consistência antes de intensidade.</small></div></div>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card lilac"><div class="stat-top"><span>Concurso ANPD</span><span class="stat-icon">✦</span></div><strong id="daysToExam">—</strong><small>dias até a prova · 18/04/2027</small><div class="mini-progress"><i id="studyProgressBar"></i></div><small id="studyProgressText">Acompanhe seu edital</small></article>
+          <article class="stat-card pink"><div class="stat-top"><span>Metas em andamento</span><span class="stat-icon">◎</span></div><strong id="goalCount">0</strong><small>objetivos cadastrados</small><a href="#" data-go="goals">Ver minhas metas →</a></article>
+          <article class="stat-card peach"><div class="stat-top"><span>Saldo financeiro</span><span class="stat-icon">＄</span></div><strong id="dashBalance">R$ 0,00</strong><small>receitas menos despesas no mês</small><a href="#" data-go="finance">Abrir financeiro →</a></article>
+          <article class="stat-card mint"><div class="stat-top"><span>Checklist da mudança</span><span class="stat-icon">⌂</span></div><strong id="moveProgress">0%</strong><small>itens concluídos</small><div class="mini-progress"><i id="moveProgressBar"></i></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">HOJE</p><h2>Seu plano do dia</h2></div><button class="text-button" data-go="study">Ver planejamento →</button></div>
+            <div id="todayStudyCard" class="today-study"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">PRÓXIMOS PASSOS</p><h2>Minha lista de prioridades</h2></div><button class="text-button" data-go="goals">Gerenciar →</button></div>
+            <div id="dashboardGoals" class="compact-list"></div>
+          </article>
+          <article class="panel wide">
+            <div class="panel-heading"><div><p class="eyebrow">ACOMPANHAMENTO</p><h2>Resumo da semana</h2></div><span class="soft-tag">Atualizado neste navegador</span></div>
+            <div class="week-summary" id="weekSummary"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-goals">
+        <div class="page-intro"><p class="eyebrow">DIREÇÃO E CONSTÂNCIA</p><h1>Minhas metas</h1><p>Transforme objetivos em pequenas ações acompanháveis.</p></div>
+        <div class="panel">
+          <form id="goalForm" class="form-grid">
+            <label class="span-2">Nova meta<input required id="goalTitle" placeholder="Ex.: Construir minha reserva de emergência"></label>
+            <label>Área<select id="goalArea"><option>Estudos</option><option>Finanças</option><option>Carreira</option><option>Família</option><option>Saúde e lazer</option><option>Casa</option><option>Pessoal</option></select></label>
+            <label>Prazo<input id="goalDate" type="date"></label>
+            <label>Prioridade<select id="goalPriority"><option>Alta</option><option selected>Média</option><option>Baixa</option></select></label>
+            <button class="primary-btn align-end">Adicionar meta</button>
+          </form>
+        </div>
+        <div class="section-title"><h2>Metas cadastradas</h2><span class="soft-tag" id="goalCounter">0 metas</span></div>
+        <div id="goalsList" class="cards-list"></div>
+      </section>
+
+      <section class="view" id="view-contest">
+        <div class="page-intro"><p class="eyebrow">PROJETO DE APROVAÇÃO</p><h1>ANPD · Cargo 04</h1><p>Especialista em Regulação de Proteção de Dados — Formação: Tecnologia da Informação.</p></div>
+        <div class="contest-hero">
+          <div><span class="hero-label">DATA PROVÁVEL DA PROVA</span><h2>18 <small>ABR</small> 2027</h2><p>Prova objetiva e discursiva · Brasília e demais capitais</p></div>
+          <div class="countdown"><strong id="contestCountdown">—</strong><span>dias restantes</span></div>
+        </div>
+        <div class="stat-grid contest-stats">
+          <article class="metric-card"><small>Prova objetiva</small><strong>120 pontos</strong><span>50 básicos + 70 específicos</span></article>
+          <article class="metric-card"><small>Prova discursiva</small><strong>40 pontos</strong><span>Redação + questão técnica</span></article>
+          <article class="metric-card"><small>Jornada do cargo</small><strong>40 horas</strong><span>Remuneração edital: R$ 17.726,42</span></article>
+          <article class="metric-card"><small>Vagas imediatas</small><strong>5</strong><span>Cargo 04 · TI</span></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">ESTRATÉGIA</p><h2>Distribuição semanal sugerida</h2></div></div>
+            <div class="distribution">
+              <div><span>Conhecimentos específicos</span><strong>60%</strong><i><b style="width:60%"></b></i></div>
+              <div><span>Conhecimentos básicos</span><strong>25%</strong><i><b style="width:25%"></b></i></div>
+              <div><span>Discursiva e revisão</span><strong>15%</strong><i><b style="width:15%"></b></i></div>
+            </div>
+            <p class="hint">Distribuição inicial de estudo sugerida, não representa pesos oficiais por disciplina. Ajuste conforme seu desempenho nos simulados.</p>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">ETAPAS IMPORTANTES</p><h2>Calendário do edital</h2></div></div>
+            <div class="timeline">
+              <div><time>28/12/2026 – 25/01/2027</time><strong>Inscrições</strong></div>
+              <div><time>19/02/2027</time><strong>Pagamento da taxa</strong></div>
+              <div><time>02/04/2027</time><strong>Consulta aos locais de prova</strong></div>
+              <div class="current"><time>18/04/2027</time><strong>Provas objetiva e discursiva</strong></div>
+            </div>
+          </article>
+        </div>
+        <div class="panel source-panel"><div><strong>Edital oficial CEBRASPE</strong><p>Conteúdos, regras, datas e eventuais retificações devem ser conferidos na publicação oficial.</p></div><a class="primary-btn" target="_blank" rel="noopener" href="https://cdn.cebraspe.org.br/concursos/ANPD_26/arquivos/FADDE4A9EB6170A9F36B0D8CB754C2BDA4DAC115D16022CF436ACE3E681DC242.html">Abrir edital ↗</a></div>
+      </section>
+
+      <section class="view" id="view-study">
+        <div class="page-intro"><p class="eyebrow">ROTINA DE PREPARAÇÃO</p><h1>Planejamento diário</h1><p>Plano-base de 2 horas por dia até a prova. Marque o que concluir e registre seu desempenho.</p></div>
+        <div class="study-toolbar panel">
+          <label>Data de estudo<input type="date" id="studyDate"></label>
+          <div class="study-target"><span>Meta diária</span><strong>2h</strong><small>70 min teoria · 35 min questões · 15 min revisão/erros</small></div>
+          <button class="secondary-btn" id="todayStudyBtn">Ir para hoje</button>
+        </div>
+        <div id="dailyPlan" class="daily-plan"></div>
+        <div class="panel performance-panel">
+          <div class="panel-heading"><div><p class="eyebrow">APRENDIZAGEM ATIVA</p><h2>Registrar desempenho do dia</h2></div></div>
+          <form id="performanceForm" class="form-grid">
+            <label>Questões feitas<input type="number" min="0" id="questionsDone" value="0"></label>
+            <label>Acertos<input type="number" min="0" id="questionsRight" value="0"></label>
+            <label class="span-2">Dificuldades / erros para revisar<textarea id="studyNotes" rows="2" placeholder="Anote o conceito que confundiu, a regra ou o motivo do erro..."></textarea></label>
+            <button class="primary-btn align-end">Salvar desempenho</button>
+          </form>
+          <div id="performanceHistory" class="history-list"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-syllabus">
+        <div class="page-intro"><p class="eyebrow">EDITAL VERTICALIZADO</p><h1>Conteúdos do Cargo 04</h1><p>Marque os tópicos estudados. O progresso fica salvo neste navegador.</p></div>
+        <div class="syllabus-summary panel"><div><strong id="syllabusPercent">0%</strong><span>do conteúdo marcado como estudado</span></div><div class="progress-track"><i id="syllabusBar"></i></div></div>
+        <div id="syllabusList" class="syllabus-list"></div>
+      </section>
+
+      <section class="view" id="view-finance">
+        <div class="page-intro"><p class="eyebrow">CLAREZA PARA DECIDIR</p><h1>Meu financeiro</h1><p>Controle receitas, despesas, cartões e compromissos mensais.</p></div>
+        <div class="finance-note">Os lançamentos iniciais abaixo são referências históricas extraídas da planilha/PDF de despesas de 2025. Revise e atualize os valores antes de usá-los como orçamento atual. Valores de cartão são tratados como despesas consolidadas para evitar duplicidade.</div>
+        <div class="finance-month"><label>Mês de referência<input type="month" id="financeMonth"></label><button class="secondary-btn" id="addTransactionBtn">＋ Novo lançamento</button></div>
+        <div class="stat-grid finance-stats">
+          <article class="metric-card"><small>Receitas</small><strong id="incomeTotal">R$ 0,00</strong></article>
+          <article class="metric-card"><small>Despesas</small><strong id="expenseTotal">R$ 0,00</strong></article>
+          <article class="metric-card"><small>Saldo do mês</small><strong id="balanceTotal">R$ 0,00</strong></article>
+          <article class="metric-card"><small>Contas fixas cadastradas</small><strong id="fixedTotal">R$ 0,00</strong></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">MOVIMENTAÇÕES</p><h2>Lançamentos do mês</h2></div></div>
+            <div id="transactionsList" class="table-wrap"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">COMPROMISSOS</p><h2>Contas fixas</h2></div></div>
+            <form id="fixedForm" class="stack-form"><input required id="fixedName" placeholder="Nome da conta"><div class="two-fields"><input required id="fixedAmount" type="number" step="0.01" placeholder="Valor R$"><input id="fixedDue" type="number" min="1" max="31" placeholder="Dia"></div><button class="secondary-btn">Adicionar conta fixa</button></form>
+            <div id="fixedList" class="compact-list"></div>
+          </article>
+        </div>
+        <div class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">CARTÕES</p><h2>Controle de cartões</h2></div></div>
+          <form id="cardForm" class="form-grid">
+            <label>Cartão<input required id="cardName" placeholder="Ex.: Nubank"></label><label>Limite (R$)<input type="number" min="0" step="0.01" id="cardLimit" placeholder="0,00"></label><label>Vencimento<input type="number" min="1" max="31" id="cardDue" placeholder="Dia"></label><button class="primary-btn align-end">Adicionar cartão</button>
+          </form>
+          <div id="cardsList" class="cards-list compact-cards"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-moving">
+        <div class="page-intro"><p class="eyebrow">NOVO CAPÍTULO</p><h1>Mudança · Quadra Parque</h1><p>Organize os preparativos, compras, serviços e custos para receber as chaves e mudar com tranquilidade.</p></div>
+        <div class="move-hero"><div><span>CHECKLIST DA MUDANÇA</span><strong id="movePercentBig">0%</strong><small>do planejamento concluído</small></div><div class="progress-track"><i id="moveBarBig"></i></div></div>
+        <div class="move-toolbar"><label>Previsão de recebimento das chaves<input type="date" id="keyDate"></label><label>Orçamento estimado da mudança (R$)<input type="number" id="moveBudget" min="0" step="0.01" placeholder="Defina seu limite"></label></div>
+        <div class="dashboard-grid">
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">ANTES DAS CHAVES</p><h2>Documentação e vistoria</h2></div></div><div id="moveDocs" class="checklist"></div></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">PREPARAÇÃO DO IMÓVEL</p><h2>Reforma e instalações</h2></div></div><div id="moveSetup" class="checklist"></div></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">MUDANÇA</p><h2>Serviços e logística</h2></div></div><div id="moveLogistics" class="checklist"></div></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">PRIMEIRAS SEMANAS</p><h2>Casa funcionando</h2></div></div><div id="moveHome" class="checklist"></div></article>
+        </div>
+        <div class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">CONTROLE DE CUSTOS</p><h2>Orçamento da mudança</h2></div><button class="secondary-btn" id="addMoveCost">＋ Adicionar custo</button></div>
+          <div id="moveCosts" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-senac">
+        <div class="page-intro"><p class="eyebrow">DOCÊNCIA E FORMAÇÃO TÉCNICA</p><h1>Planejamento de aulas · SENAC</h1><p>Organize unidades curriculares, objetivos, atividades práticas e avaliações.</p></div>
+        <div class="panel"><form class="lesson-form" id="senacForm">
+          <label>Unidade curricular / turma<input required id="senacUnit" placeholder="Ex.: Banco de Dados · Técnico em Desenvolvimento de Sistemas"></label>
+          <div class="two-fields"><label>Data<input required type="date" id="senacDate"></label><label>Duração<input id="senacDuration" placeholder="Ex.: 4h"></label></div>
+          <label>Tema / conteúdo<textarea required id="senacTopic" rows="2" placeholder="Conteúdo da aula"></textarea></label>
+          <label>Objetivo de aprendizagem<textarea id="senacObjective" rows="2" placeholder="Ao final da aula, o estudante será capaz de..."></textarea></label>
+          <label>Metodologia e atividade prática<textarea id="senacActivity" rows="3" placeholder="Descreva a dinâmica, ferramenta, desafio ou projeto."></textarea></label>
+          <label>Recursos e avaliação<textarea id="senacAssessment" rows="2" placeholder="Recursos, critérios e evidências de aprendizagem."></textarea></label>
+          <button class="primary-btn">Salvar planejamento SENAC</button>
+        </form></div><div class="section-title"><h2>Meus planejamentos</h2></div><div id="senacLessons" class="cards-list"></div>
+      </section>
+
+      <section class="view" id="view-seedf">
+        <div class="page-intro"><p class="eyebrow">EDUCAÇÃO BÁSICA</p><h1>Planejamento de aulas · SEEDF</h1><p>Registre aulas, habilidades, objetivos, estratégias inclusivas e avaliação.</p></div>
+        <div class="panel"><form class="lesson-form" id="seedfForm">
+          <label>Componente / turma<input required id="seedfUnit" placeholder="Ex.: Informática Básica · 8º ano"></label>
+          <div class="two-fields"><label>Data<input required type="date" id="seedfDate"></label><label>Duração<input id="seedfDuration" placeholder="Ex.: 2 aulas"></label></div>
+          <label>Objeto de conhecimento / tema<textarea required id="seedfTopic" rows="2" placeholder="Tema da aula"></textarea></label>
+          <label>Objetivo / habilidade<textarea id="seedfObjective" rows="2" placeholder="O que os estudantes deverão aprender?"></textarea></label>
+          <label>Desenvolvimento / estratégias pedagógicas<textarea id="seedfActivity" rows="3" placeholder="Acolhida, contextualização, atividade, mediação e inclusão."></textarea></label>
+          <label>Recursos e avaliação<textarea id="seedfAssessment" rows="2" placeholder="Recursos didáticos, instrumentos e critérios de avaliação."></textarea></label>
+          <button class="primary-btn">Salvar planejamento SEEDF</button>
+        </form></div>
+        <div class="section-title"><h2>Calendário escolar do DF · 2027</h2><span class="soft-tag">Rede pública · anual</span></div>
+        <div class="panel school-calendar-panel">
+          <div class="calendar-top"><div><p class="eyebrow">ANO LETIVO 2027</p><h2>Datas para organizar suas aulas</h2><p>Calendário anual da rede pública de ensino do DF, com marcos letivos e períodos bimestrais.</p></div><a class="secondary-btn" href="https://www.educacao.df.gov.br/calendario-escolar" target="_blank" rel="noopener">Calendários oficiais SEEDF ↗</a></div>
+          <div class="calendar-summary"><div><small>Início das aulas</small><strong>15 fev 2027</strong></div><div><small>Fim do ano letivo</small><strong>22 dez 2027*</strong></div><div><small>1º semestre</small><strong>15 fev – 09 jul</strong></div><div><small>2º semestre</small><strong>28 jul – 22 dez</strong></div></div>
+          <div class="calendar-events" id="schoolCalendarEvents"></div>
+          <p class="hint">*A Agência Brasília/SEEDF informa encerramento em 22/12. O calendário anual detalha o 4º bimestre até 21/12 e avaliação final em 22/12. Confirme eventuais ajustes e dias letivos no PDF oficial da sua modalidade.</p>
+          <div class="calendar-links"><a href="https://www.educacao.df.gov.br/calendario-escolar" target="_blank" rel="noopener">Consultar calendário e PDFs oficiais ↗</a><span>Base normativa: Portaria SEEDF nº 436/2026 (calendário anual) e Portaria nº 476/2026 (calendários semestral, CIL e instituições parceiras).</span></div>
+        </div>
+        <div class="section-title"><h2>Meus planejamentos</h2></div><div id="seedfLessons" class="cards-list"></div>
+      </section>
+
+      <section class="view" id="view-backup">
+        <div class="page-intro"><p class="eyebrow">SEUS DADOS, SUA AUTONOMIA</p><h1>Backup e configurações</h1><p>Faça cópias dos dados e restaure suas informações quando necessário.</p></div>
+        <div class="dashboard-grid">
+          <article class="panel"><div class="panel-icon">⇩</div><h2>Exportar meus dados</h2><p>Baixe um arquivo JSON com metas, estudos, lançamentos financeiros, mudança e aulas.</p><button class="primary-btn" id="exportBtn">Baixar backup completo</button></article>
+          <article class="panel"><div class="panel-icon">⇧</div><h2>Importar backup</h2><p>Restaure um backup JSON criado anteriormente neste site. A importação substitui os dados atuais.</p><label class="upload-btn">Selecionar arquivo JSON<input type="file" id="importFile" accept="application/json"></label></article>
+        </div>
+        <div class="panel privacy-panel"><h2>Como seus dados são armazenados</h2><ul><li>Esta versão salva as informações no armazenamento local do navegador (localStorage).</li><li>Os dados não são enviados a um servidor e não sincronizam automaticamente entre dispositivos.</li><li>Ao limpar os dados do navegador, você pode perder os registros. Exporte backups regularmente.</li><li>Para sincronizar entre dispositivos ou compartilhar dados com segurança, será necessário adicionar autenticação e banco de dados em uma etapa futura.</li></ul></div>
+      </section>
+      <footer class="footer">Hellen Planner <span>•</span> Planeje. Execute. Conquiste. <span class="footer-right">Feito para sua rotina de 2027</span></footer>
+    </main>
+  </div>
+
+  <dialog id="transactionDialog" class="modal">
+    <form method="dialog" id="transactionForm">
+      <div class="modal-head"><div><p class="eyebrow">FINANCEIRO</p><h2>Novo lançamento</h2></div><button class="close-btn" value="cancel">×</button></div>
+      <label>Tipo<select id="txType"><option value="expense">Despesa</option><option value="income">Receita</option></select></label>
+      <label>Descrição<input required id="txDescription" placeholder="Ex.: Conta de energia"></label>
+      <div class="two-fields"><label>Valor (R$)<input required type="number" min="0.01" step="0.01" id="txAmount"></label><label>Data<input required type="date" id="txDate"></label></div>
+      <label>Categoria<input id="txCategory" placeholder="Ex.: Moradia, alimentação..."></label>
+      <label>Conta / cartão<input id="txAccount" placeholder="Ex.: Nubank, SEEDF"></label>
+      <div class="modal-actions"><button class="secondary-btn" value="cancel">Cancelar</button><button class="primary-btn" id="saveTransaction" value="default">Salvar lançamento</button></div>
+    </form>
+  </dialog>
+  <dialog id="simpleDialog" class="modal">
+    <form method="dialog" id="simpleForm"><div class="modal-head"><div><p class="eyebrow">PLANEJAMENTO</p><h2 id="simpleTitle">Adicionar item</h2></div><button class="close-btn" value="cancel">×</button></div><div id="simpleFields"></div><div class="modal-actions"><button class="secondary-btn" value="cancel">Cancelar</button><button class="primary-btn" id="simpleSave" value="default">Salvar</button></div></form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
